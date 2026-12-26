@@ -1,0 +1,5 @@
+// node tools/icon.mjs: makes icon.png and og.jpg from the page itself
+import { createRequire } from "node:module"; import { serve } from "./serve.mjs";
+const { chromium } = createRequire(import.meta.url)("playwright"), s = await serve(4400), b = await chromium.launch(), site = new URL("../apps/web/", import.meta.url).pathname;
+const i = await b.newPage({ viewport: { width: 128, height: 128 } }); await i.goto("http://localhost:4400/"); await i.setContent(`<body style="margin:0;display:grid;place-items:center;height:128px;background:transparent"><img src="models/home0.webp" style="max-width:126px;max-height:126px">`); await i.waitForTimeout(500); await i.screenshot({ path: site + "icon.png", omitBackground: true });
+const p = await b.newPage({ viewport: { width: 1200, height: 630 }, deviceScaleFactor: 1 }); await p.goto("http://localhost:4400/"); await p.waitForSelector("#house[data-ready]"); await p.addStyleTag({ content: ".toys,.nav,#apart,.hint{visibility:hidden!important}h1{font-size:84px!important}" }); await p.waitForTimeout(2500); await p.screenshot({ path: site + "og.jpg", type: "jpeg", quality: 88 }); await b.close(); s.close();

@@ -1,0 +1,48 @@
+# Every push and pull request is checked. A push to main that passes goes live, then every live file is compared with what was built.
+name: Check and put live
+on:
+  push: { branches: [main] }
+  pull_request:
+  workflow_dispatch:
+permissions: { contents: read }
+concurrency: { group: "site-${{ github.ref }}", cancel-in-progress: false }
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    outputs: { url: "${{ steps.where.outputs.url }}" }
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with: { node-version: 22, cache: npm }
+      - run: npm ci
+      - run: npx playwright install --with-deps chromium
+      # Without its own domain the site lives at /repo-name. With apps/web/CNAME it lives at the top of that domain.
+      - name: Work out the address
+        id: where
+        run: |
+          if [ -f apps/web/CNAME ]; then url="https://$(tr -d '[:space:]' < apps/web/CNAME)"
+          else url="https://${GITHUB_REPOSITORY_OWNER,,}.github.io/${GITHUB_REPOSITORY#*/}"; fi
+          echo "SITE_URL=$url" >> "$GITHUB_ENV"; echo "url=$url" >> "$GITHUB_OUTPUT"
+      - run: npm run build
+      - run: npm run check
+      - uses: actions/upload-artifact@v7
+        if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
+        with: { name: site, path: dist }
+  live:
+    needs: check
+    if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    permissions: { contents: write }
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with: { node-version: 22 }
+      - uses: actions/download-artifact@v8
+        with: { name: site, path: dist }
+      - run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          bash tools/deploy.sh
+      - run: node tools/verify-live.mjs dist "${{ needs.check.outputs.url }}/" 10

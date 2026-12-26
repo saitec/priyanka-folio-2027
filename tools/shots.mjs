@@ -1,0 +1,11 @@
+// node tools/shots.mjs <laptop|phone|tablet> <light|dark> <out folder> [site folder]: a picture of every section, after it has played
+import { createRequire } from "node:module"; const { chromium } = createRequire(import.meta.url)("playwright"); import { serve } from "./serve.mjs"; import { mkdirSync } from "node:fs";
+const [size = "laptop", theme = "light", out = "shots", root] = process.argv.slice(2), V = { laptop: [1440, 900], tablet: [834, 1112], phone: [390, 844] }[size]; mkdirSync(out, { recursive: true });
+const port = { laptop: 4181, tablet: 4182, phone: 4183 }[size] + (theme === "dark" ? 10 : 0), s = await serve(port, root), b = await chromium.launch(), p = await b.newPage({ viewport: { width: V[0], height: V[1] }, hasTouch: size !== "laptop" });
+p.on("pageerror", (e) => console.log("ERROR", e.message)); p.on("response", (r) => r.status() > 399 && console.log(r.status(), r.url()));
+await p.addInitScript((t) => localStorage.setItem("pk-sheet", t), theme); await p.goto(`http://localhost:${port}/`); await p.waitForSelector("[data-ready]"); await p.waitForTimeout(2500);
+const shot = (n) => p.screenshot({ path: `${out}/${size}-${theme}-${n}.png` }), n = await p.locator("main>section").count(); await shot("00"); await p.locator("#apart").click(); await p.waitForTimeout(1400); await shot("00b"); await p.addStyleTag({ content: "html{scroll-behavior:auto!important}" });
+for (let i = 1; i < n; i++) { const e = p.locator("main>section").nth(i), [top, h] = await e.evaluate((x) => [x.getBoundingClientRect().top + scrollY, x.offsetHeight]), N = String(i).padStart(2, "0");
+  if (i === 1) { for (const [k, f] of [["a", .05], ["b", .5], ["c", .95]]) { await p.evaluate((y) => scrollTo(0, y), top + (h - V[1]) * f); await p.waitForTimeout(1300); await shot(N + k); } continue; }
+  for (let y = 0, k = 0; k === 0 || y < h - V[1] * .35; y += V[1] * .8, k++) { await p.evaluate((q) => scrollTo(0, q), top + y - 20); await p.waitForTimeout(i === 7 ? 6500 : 3200); await shot(N + "abcdefgh"[k]); } }
+const wide = await p.evaluate(() => document.documentElement.scrollWidth - innerWidth); console.log(size, theme, "done", wide > 0 ? `TOO WIDE by ${wide}` : "fits"); await b.close(); s.close();

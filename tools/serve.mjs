@@ -1,0 +1,5 @@
+import http from "node:http"; import { readFile } from "node:fs/promises"; import { extname, join, normalize } from "node:path";
+const type = { ".html": "text/html", ".css": "text/css", ".js": "text/javascript", ".json": "application/json", ".svg": "image/svg+xml", ".webp": "image/webp", ".png": "image/png", ".jpg": "image/jpeg", ".woff2": "font/woff2" };
+const root = new URL("../apps/web/", import.meta.url).pathname;
+export const serve = (port = 4173, from = root, base = "/") => new Promise((ok) => { const s = http.createServer(async (q, r) => { let p = normalize(decodeURIComponent(new URL(q.url, "http://x").pathname)); try { if (!p.startsWith(base)) throw 0; p = "/" + p.slice(base.length); const f = await readFile(join(from, p.endsWith("/") ? p + "index.html" : p)); r.writeHead(200, { "content-type": type[extname(p) || ".html"] ?? "application/octet-stream", "cache-control": "no-store" }); r.end(f); } catch { r.writeHead(404); r.end(); } }).listen(port, () => ok(s)); });
+if (process.argv[1] === new URL(import.meta.url).pathname) { await serve(+process.argv[2] || 4173); console.log("http://localhost:" + (process.argv[2] || 4173)); }

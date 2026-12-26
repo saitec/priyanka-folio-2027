@@ -1,0 +1,13 @@
+// npm run pictures: takes a picture of every section of dist/, on a laptop by day, a laptop at night and a phone, into docs/pictures, and writes docs/tour.md
+import { chromium } from "playwright"; import { mkdir, writeFile } from "node:fs/promises"; import { serve } from "./serve.mjs";
+const out = new URL("../docs/pictures/", import.meta.url).pathname, s = await serve(4300, new URL("../dist/", import.meta.url).pathname), b = await chromium.launch(); await mkdir(out, { recursive: true });
+const list = [["hero", "The house"], ["tower", "One house, four moods"], ["cab", "Drawn, rendered, on site"], ["plans", "The plans"], ["arches", "One shape, seven rooms"], ["faces", "Six houses"], ["town", "Twenty projects"], ["climb", "Fourteen years"], ["shelf", "From first line to last lamp"], ["build", "Build yours"]];
+await Promise.all([["laptop", 1440, 900], ["night", 1440, 900], ["phone", 390, 844]].map(async ([n, w, h]) => {
+  const x = await b.newContext({ viewport: { width: w, height: h }, deviceScaleFactor: n === "phone" ? 2 : 1 }), p = await x.newPage(); if (n === "night") await p.addInitScript(() => localStorage.setItem("pk-sheet", "dark"));
+  await p.goto("http://localhost:4300/"); await p.waitForSelector("#house[data-ready]"); await p.addStyleTag({ content: "html{scroll-behavior:auto!important}" });
+  for (const [c] of list) { await p.locator("." + c + "[aria-labelledby]").evaluate((e, first) => scrollTo(0, first ? 0 : scrollY + e.getBoundingClientRect().top - 24), c === "hero"); await p.waitForTimeout(c === "town" ? 6500 : 3000); await p.screenshot({ path: `${out}${c}-${n}.jpg`, type: "jpeg", quality: 84 }); }
+  await x.close();
+}));
+{ const p = await b.newPage({ viewport: { width: 1440, height: 900 } }); await p.route(/\.webp/, async (r) => { if (!/home0/.test(r.request().url())) await new Promise((ok) => setTimeout(ok, 1500 * Math.random() + 800)); r.continue(); }); await p.goto("http://localhost:4300/", { waitUntil: "commit" }); await p.waitForFunction(() => +document.querySelector("#wait")?.getAttribute("aria-valuenow") > 50); await p.waitForTimeout(420); await p.screenshot({ path: out + "loading.jpg", type: "jpeg", quality: 84 }); }
+await writeFile(new URL("../docs/tour.md", import.meta.url), "# The tour\n\nEvery part of the page, top to bottom. Taken by `npm run pictures`, so don't edit this file by hand.\n\n## While it loads\n\n![A small house filling with colour from the ground up](pictures/loading.jpg)\n\n" + list.map(([c, t]) => `## ${t}\n\n![${t}, by day](pictures/${c}-laptop.jpg)\n\n| At night | On a phone |\n| --- | --- |\n| ![${t}, at night](pictures/${c}-night.jpg) | <img src="pictures/${c}-phone.jpg" width="260" alt="${t}, on a phone"> |\n`).join("\n"));
+await b.close(); s.close(); process.exit(0);
