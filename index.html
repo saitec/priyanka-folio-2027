@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Priyanka Kulkarni</title>
+<meta name="description" content="Priyanka Kulkarni, architect and interior designer in Bangalore. Take the houses apart, then build your own.">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta property="og:title" content="Priyanka Kulkarni, architect and interior designer">
+<meta property="og:description" content="I design homes, room by room.">
+<meta property="og:image" content="https://saitec.github.io/priyanka-folio-2027/og.jpg">
+<meta property="og:url" content="https://saitec.github.io/priyanka-folio-2027/">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="canonical" href="https://saitec.github.io/priyanka-folio-2027/">
+<link rel="icon" href="icon.png">
+<link rel="preload" href="fonts/jost.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="style.css">
+<script>try{const t=localStorage.getItem("pk-sheet");document.documentElement.dataset.theme=t||document.documentElement.dataset.theme||"light"}catch{document.documentElement.dataset.theme??="light"}
+// The page waits behind a loading screen. If the code never arrives or breaks, this opens it anyway
+{const c=document.documentElement.classList;c.add("wait");window.openUp=()=>c.remove("wait");addEventListener("error",e=>e.message&&openUp());setTimeout(openUp,40000)}</script>
+<link rel="preload" href="models/home0.webp" as="image">
+</head>
+<body>
+<div id="wait" role="progressbar" aria-label="Loading the page" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0">
+  <div class="fill"><img src="models/home0.webp" alt=""><img src="models/home0.webp" alt=""></div>
+  <p>Building the house</p><button class="btn soft" id="now" type="button" hidden>Go in now</button>
+</div>
+<a class="skip" href="#work">Skip to the work</a>
+<header class="top">
+  <a class="name" href="#top">Priyanka Kulkarni</a>
+  <a class="nav" href="#work">Work</a><a class="nav" href="#contact">Build yours</a>
+  <div class="toys">
+    <button id="theme" type="button" aria-label="Night" aria-pressed="false" data-tip="Lights"><img src="models/pendant.webp" alt=""></button>
+    <button id="sound" type="button" aria-label="Sound" aria-pressed="false" data-tip="Sound"><img src="models/bell-body.webp" alt=""><img class="cap" src="models/bell-top.webp" alt=""></button>
+    <a id="mailTop" href="mailto:priyankakulkarni205@gmail.com" aria-label="Email Priyanka" data-tip="Email"><img src="models/post.webp" alt=""></a>
+  </div>
+</header>
+
+<main id="top">
+<section class="hero" aria-labelledby="h1">
+  <div class="say">
+    <h1 id="h1">I design <br class="wide">homes, <br><span class="nb">room by room.</span></h1>
+    <p>Priyanka Kulkarni. Architect and interior designer, Bangalore.</p>
+    <p class="row"><button class="btn" id="apart" type="button" aria-pressed="false">Take it apart</button></p>
+    <p class="hint">Or press a room, and see one I designed.</p>
+  </div>
+  <div class="scene" id="house"></div>
+</section>
+
+<section class="tower" id="work" aria-labelledby="mH">
+  <div class="stick">
+    <div class="say">
+      <h2 id="mH">One house, four&nbsp;moods.</h2>
+      <p class="who">Maheshwari Residence, Domlur</p><div data-facts="r_maheshwari"></div>
+      <div class="floors" id="floors" role="group" aria-label="Floors"></div>
+    </div>
+    <div class="scene" id="tower"></div>
+    <div class="view" id="towerView" aria-live="polite"></div>
+  </div>
+</section>
+
+<section class="cab" aria-labelledby="aH">
+  <div class="duo"><div><div class="say">
+    <h2 id="aH">Drawn. <img class="in-line" src="models/board.webp" alt=""> Rendered. On&nbsp;site.<img class="in-line" src="models/hat.webp" alt=""></h2>
+    <p class="who">Ajay and Ritu's apartment, Wilson Manor</p><div data-facts="apartment"></div>
+  <div class="pick" id="pieces" role="group" aria-label="Pick a piece"></div></div><div class="scene" id="cabinet"></div></div>
+    <div class="view"><div class="frame tang" id="wipe"></div><p class="stage" id="stages"></p></div>
+  </div>
+  <div class="reel" id="apartment"></div>
+</section>
+
+<section class="plans" aria-labelledby="nH">
+  <div class="say">
+    <h2 id="nH">Every floor lines&nbsp;up.</h2>
+    <p class="who">Nagesh Residence, J.P. Nagar</p><div data-facts="r_nagesh"></div>
+    <p class="note">Ground to second shown.</p>
+    <label class="slide"><span class="sr">Lift the floors apart</span><input id="lift" type="range" min="0" max="100" value="0"></label>
+    <div class="pair" id="nPair"></div>
+  </div>
+  <div class="scene" id="plates"></div>
+</section>
+
+<section class="arches" aria-labelledby="sH">
+  <div class="duo"><div><div class="say">
+    <h2 id="sH">One <img class="in-line" src="models/arch3.webp" alt=""> shape, seven&nbsp;rooms.</h2>
+    <p class="who">Sandeep and Mounika's house, Electronic City</p><div data-facts="r_sandeep"></div>
+  <div class="pick" id="arcPick" role="group" aria-label="Pick a room"></div></div><div class="scene" id="arcs"></div></div>
+    <figure class="view arc" id="arcView" aria-live="polite"></figure>
+  </div>
+</section>
+
+<section class="faces" aria-labelledby="fH">
+  <div class="say"><h2 id="fH">Six houses, six&nbsp;faces.</h2></div>
+  <div class="street" id="street" role="group" aria-label="Pick a house"></div>
+  <div class="face" id="face" aria-live="polite"></div>
+</section>
+
+<section class="town" id="practice" aria-labelledby="pH">
+  <div class="say">
+    <h2 id="pH">Two years,<br> <span class="nb">twenty projects.</span></h2>
+    <div class="nums" id="nums" role="group" aria-label="Light them up"><button type="button" aria-pressed="false"><b>18</b>homes</button><button type="button" aria-pressed="false"><b>2</b>commercial</button><p>Six are modelled on my own designs. Press one.</p></div>
+  </div>
+  <div class="scene" id="town"></div>
+</section>
+
+<section class="climb" aria-labelledby="yH">
+  <div class="say">
+    <h2 id="yH">Fourteen years, one step at a&nbsp;time.</h2>
+    <div class="job" id="job" aria-live="polite"></div>
+    <p class="row"><button class="btn round" id="down" type="button" aria-label="Step down">−</button><button class="btn round" id="up" type="button" aria-label="Step up">+</button></p>
+  </div>
+  <div class="scene" id="stairs"></div>
+</section>
+
+<section class="shelf" aria-labelledby="lH">
+  <div class="say"><h2 id="lH">From first <img class="in-line" src="models/board.webp" alt=""> line to last&nbsp;lamp.<img class="in-line" src="models/pendant.webp" alt=""></h2></div>
+  <ul id="shelf"></ul>
+</section>
+
+<section class="build" id="contact" aria-labelledby="cH">
+  <div class="bench">
+    <div class="say"><h2 id="cH">Now build&nbsp;yours.</h2><p class="who">Pick a room, then a spot. Send it to me and we'll talk.</p></div>
+    <div class="tray" id="tray" role="group" aria-label="Rooms"></div>
+    <div class="scene" id="plot" role="group" aria-label="Your plot"></div>
+    <div class="send">
+      <p id="mine" aria-live="polite"></p>
+      <a class="btn" id="mail" href="mailto:priyankakulkarni205@gmail.com">Send it to Priyanka</a>
+      <p class="row"><button class="btn soft" id="undo" type="button">Undo</button><button class="btn soft" id="clear" type="button">Start again</button></p>
+      <p class="reach"><a href="mailto:priyankakulkarni205@gmail.com">priyankakulkarni205@gmail.com</a><a href="tel:+918861141530">+91 88611 41530</a></p>
+    </div>
+  </div>
+</section>
+</main>
+<footer>Priyanka Kulkarni, 2027</footer>
+<dialog id="light" aria-label="Picture"><button id="shut" class="btn round" type="button" aria-label="Close">×</button><img id="big" alt=""><p><button id="prev" class="btn soft" type="button">Back</button><span id="cap"></span><button id="next" class="btn soft" type="button">Next</button></p></dialog>
+<script type="module" src="app.js" onerror="openUp()"></script>
+</body>
+</html>
