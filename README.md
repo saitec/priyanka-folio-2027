@@ -2,7 +2,7 @@
 
 The portfolio of Priyanka Kulkarni, an architect and interior designer in Bangalore.
 
-**See it live: [saitec.github.io/priyanka-folio-2027](https://saitec.github.io/priyanka-folio-2027/)**
+**Hosted version: [saitec.github.io/priyanka-folio-2027](https://saitec.github.io/priyanka-folio-2027/)**
 
 ![A see-through plastic house with four floors, next to the words: I design homes, room by room](docs/pictures/hero-laptop.jpg)
 
@@ -101,7 +101,7 @@ GitHub builds the site and runs every check. If they pass, the site goes onto a 
 
 If a check fails, nothing changes. The old version stays up.
 
-**Switching it on.** This only matters if the address doesn't answer ten minutes after the first push. Open **Settings**, then **Pages**, choose **Deploy from a branch**, and pick `gh-pages` and `/ (root)`.
+**Switching it on.** Pages is on for this repo. If you copy it somewhere new and the address doesn't answer after ten minutes, do this. Open **Settings**, then **Pages**, choose **Deploy from a branch**, and pick `gh-pages` and `/ (root)`.
 
 **Undoing something.** Find the commit on GitHub, press **Revert**, and merge it. The old version is back in a few minutes. Don't edit `gh-pages` by hand, the next push writes over it.
 
